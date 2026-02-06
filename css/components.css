@@ -330,23 +330,32 @@
 .tab-btn {
   background: none;
   border: none;
-  padding: var(--space-3) 0;
+  padding: var(--space-4) var(--space-6);
   font-family: var(--font-heading);
   font-size: var(--font-size-lg);
-  color: var(--color-neutral-500);
+  color: var(--color-neutral-600);
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transition: all var(--transition-base);
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tab-icon {
+  font-size: 1.25em;
 }
 
 .tab-btn:hover {
   color: var(--color-primary);
+  background: var(--color-neutral-100);
 }
 
 .tab-btn.active {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
+  font-weight: bold;
 }
 
 .tab-content {
@@ -399,31 +408,25 @@
 
 .nav-logo {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   color: var(--color-primary);
   text-decoration: none;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   position: relative;
+  border: 2px solid var(--color-primary);
+  padding: 0.25rem 0.75rem;
+  transition: all var(--transition-base);
+}
+
+.nav-logo:hover {
+  background: var(--color-primary);
+  color: var(--color-neutral-100);
 }
 
 .nav-logo::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transition: transform var(--transition-base);
-  transform-origin: right;
-}
-
-.nav-logo:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  display: none;
 }
 
 .footer-section h3 {

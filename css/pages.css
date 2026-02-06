@@ -21,7 +21,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../images/pdf_extracted_10.jpg');
+  background-size: cover;
+  background-position: center;
   color: var(--color-neutral-100);
   text-align: center;
   padding: var(--space-20) var(--space-4);
@@ -62,6 +64,43 @@ body {
 .hero-cta {
   display: inline-flex;
   gap: var(--space-4);
+}
+
+/* Trust Indicators */
+.trust-indicators {
+  background: var(--color-neutral-100);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-8);
+  text-align: center;
+}
+
+.trust-item {
+  padding: var(--space-4);
+}
+
+.trust-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.trust-item h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-2);
+}
+
+.trust-item p {
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
 }
 
 /* Featured Products Section */
