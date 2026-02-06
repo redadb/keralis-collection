@@ -1,0 +1,19 @@
+{
+  "name": "atlas-ceramics-webstore",
+  "version": "1.0.0",
+  "description": "Handcrafted Moroccan ceramic sinks webstore",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint:html": "html-validate \"**/*.html\"",
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "lint:js": "eslint \"js/**/*.js\""
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "html-validate": "^8.12.0",
+    "stylelint": "^16.2.1",
+    "stylelint-config-standard": "^36.0.0"
+  },
+  "author": "Atlas Ceramics",
+  "license": "UNLICENSED"
+}

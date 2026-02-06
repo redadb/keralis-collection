@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MOORISH ART - Transform your home with exquisite handcrafted Moroccan ceramic sinks. From contemporary designs to classic styles."
+    />
+    <title>MOORISH ART - Handcrafted Moroccan Ceramic Sinks</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <nav class="nav-header">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          ATLAS CERAMICS
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="tel:+212600000000" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Transform Your Home with Exquisite Atlas Ceramics
+        </h1>
+        <p class="hero-subtitle">
+          Handcrafted ceramic sinks from the heart of Fes, Morocco. Each piece
+          is a masterwork of traditional craftsmanship.
+        </p>
+        <div class="hero-cta">
+          <a href="shop.html" class="btn btn-accent">Explore Collection</a>
+          <a href="tel:+212600000000" class="btn btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">
+            Discover our most popular handcrafted ceramic sinks
+          </p>
+        </div>
+
+        <div class="products-grid" id="featuredProducts">
+          <!-- Products will be dynamically loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">
+            From contemporary designs to classic styles
+          </p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- Categories will be dynamically loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story Section -->
+    <section class="brand-story">
+      <div class="container">
+        <h2 class="section-title">Artisanal Excellence from Fes</h2>
+        <p class="section-subtitle">
+          Each ceramic sink is handcrafted by skilled artisans in Fes, Morocco,
+          using traditional techniques passed down through generations. Our
+          commitment to quality and authenticity ensures that every piece is not
+          just a functional item, but a work of art that brings Moroccan
+          heritage into your home.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>ATLAS CERAMICS</h3>
+            <p>
+              Transform your home with our exquisite range of handcrafted
+              Moroccan ceramic sinks.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Phone: <a href="tel:+212600000000">+212 600-000000</a></p>
+            <p>Address: Fes, Morocco</p>
+            <p>
+              Website:
+              <a href="http://www.atlasceramics.com" target="_blank"
+                >www.atlasceramics.com</a
+              >
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="shop.html">Shop</a></p>
+            <p><a href="tel:+212600000000">Contact Us</a></p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 ATLAS CERAMICS. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/navigation.js"></script>
+    <script>
+      // Load Featured Products
+      document.addEventListener("DOMContentLoaded", () => {
+        const featuredProductsContainer =
+          document.getElementById("featuredProducts");
+        const featuredProducts = PRODUCTS.filter((p) => p.featured);
+
+        featuredProducts.forEach((product) => {
+          const minPrice = Math.min(...product.sizes.map((s) => s.price));
+          const productCard = document.createElement("div");
+          productCard.className = "product-card";
+          productCard.onclick = () =>
+            (window.location.href = `product.html?id=${product.id}`);
+
+          productCard.innerHTML = `
+          <img src="${product.images[0]}" alt="${product.name}" class="product-card-image">
+          <div class="product-card-content">
+            <span class="category-badge ${product.categorySlug}">${product.category}</span>
+            <h3 class="product-card-title">${product.name}</h3>
+            <p class="product-card-description">${product.description}</p>
+            <p class="product-card-price">From $${minPrice}</p>
+          </div>
+        `;
+
+          featuredProductsContainer.appendChild(productCard);
+        });
+
+        // Load Categories
+        const categoriesContainer = document.getElementById("categoriesGrid");
+
+        CATEGORIES.forEach((category) => {
+          const categoryCard = document.createElement("div");
+          categoryCard.className = "category-card";
+          categoryCard.onclick = () =>
+            (window.location.href = `shop.html?category=${category.slug}`);
+
+          categoryCard.innerHTML = `
+          <img src="${category.image}" alt="${category.name}" class="category-card-image">
+          <div class="category-card-overlay">
+            <h3 class="category-card-title">${category.name}</h3>
+          </div>
+        `;
+
+          categoriesContainer.appendChild(categoryCard);
+        });
+      });
+    </script>
+  </body>
+</html>

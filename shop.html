@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop handcrafted Moroccan ceramic sinks - Browse our collection of traditional and modern designs">
+  <title>Shop - ATLAS CERAMICS</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  
+  <!-- Navigation Header -->
+  <nav class="nav-header">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        ATLAS CERAMICS
+      </a>
+      
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link active">Shop</a></li>
+        <li><a href="tel:+212600000000" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Shop Section -->
+  <section class="section">
+    <div class="container">
+      <div class="shop-layout">
+        
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar">
+          <h2 class="filter-title">Categories</h2>
+          <div class="filter-list" id="filterList">
+            <button class="filter-option active" data-filter="all">All Products</button>
+            <!-- Category filters will be dynamically loaded here -->
+          </div>
+        </aside>
+
+        <!-- Main Shop Area -->
+        <main class="shop-main">
+          <div class="shop-header">
+            <h1 class="shop-title">Our Collection</h1>
+            <p class="shop-count" id="productCount">Loading products...</p>
+          </div>
+          
+          <div class="products-grid" id="productsGrid">
+            <!-- Products will be dynamically loaded here -->
+          </div>
+        </main>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>ATLAS CERAMICS</h3>
+          <p>Transform your home with our exquisite range of handcrafted Moroccan ceramic sinks.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Phone: <a href="tel:+212600000000">+212 600-000000</a></p>
+          <p>Address: Fes, Morocco</p>
+          <p>Website: <a href="http://www.atlasceramics.com" target="_blank">www.atlasceramics.com</a></p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <p><a href="index.html">Home</a></p>
+          <p><a href="shop.html">Shop</a></p>
+          <p><a href="tel:+212600000000">Contact Us</a></p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 ATLAS CERAMICS. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    let currentFilter = 'all';
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load category filters
+      const filterList = document.getElementById('filterList');
+      
+      CATEGORIES.forEach(category => {
+        const filterButton = document.createElement('button');
+        filterButton.className = 'filter-option';
+        filterButton.textContent = category.name;
+        filterButton.dataset.filter = category.slug;
+        filterButton.onclick = () => filterProducts(category.slug);
+        filterList.appendChild(filterButton);
+      });
+      
+      // Check URL for category parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      const categoryParam = urlParams.get('category');
+      
+      if (categoryParam) {
+        filterProducts(categoryParam);
+      } else {
+        filterProducts('all');
+      }
+    });
+    
+    function filterProducts(filter) {
+      currentFilter = filter;
+      
+      // Update active filter button
+      document.querySelectorAll('.filter-option').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Filter products
+      const filteredProducts = filter === 'all' 
+        ? PRODUCTS 
+        : PRODUCTS.filter(p => p.categorySlug === filter);
+      
+      // Update product count
+      const productCount = document.getElementById('productCount');
+      productCount.textContent = `${filteredProducts.length} product${filteredProducts.length !== 1 ? 's' : ''}`;
+      
+      // Render products
+      renderProducts(filteredProducts);
+    }
+    
+    function renderProducts(products) {
+      const productsGrid = document.getElementById('productsGrid');
+      productsGrid.innerHTML = '';
+      
+      products.forEach(product => {
+        const minPrice = Math.min(...product.sizes.map(s => s.price));
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.onclick = () => window.location.href = `product.html?id=${product.id}`;
+        
+        productCard.innerHTML = `
+          <img src="${product.images[0]}" alt="${product.name}" class="product-card-image">
+          <div class="product-card-content">
+            <span class="category-badge ${product.categorySlug}">${product.category}</span>
+            <h3 class="product-card-title">${product.name}</h3>
+            <p class="product-card-description">${product.description}</p>
+            <p class="product-card-price">From $${minPrice}</p>
+          </div>
+        `;
+        
+        productsGrid.appendChild(productCard);
+      });
+    }
+  </script>
+</body>
+</html>

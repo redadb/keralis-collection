@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View product details - Handcrafted Moroccan ceramic sinks from ATLAS CERAMICS">
+  <title>Product Details - ATLAS CERAMICS</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  
+  <!-- Navigation Header -->
+  <nav class="nav-header">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        ATLAS CERAMICS
+      </a>
+      
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link">Shop</a></li>
+        <li><a href="tel:+212600000000" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Product Detail Section -->
+  <section class="product-detail">
+    <div class="container">
+      
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" id="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="shop.html">Shop</a>
+        <span class="breadcrumb-separator">/</span>
+        <span id="breadcrumbCategory">Loading...</span>
+        <span class="breadcrumb-separator">/</span>
+        <span id="breadcrumbProduct">Loading...</span>
+      </nav>
+
+      <!-- Product Layout -->
+      <div class="product-layout">
+        
+        <!-- Image Gallery -->
+        <div class="image-gallery">
+          <div class="gallery-main" id="galleryMain">
+            <img src="" alt="" id="mainImage">
+          </div>
+          <div class="gallery-thumbnails" id="galleryThumbnails">
+            <!-- Thumbnails will be dynamically loaded here -->
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+          <span class="category-badge" id="productCategoryBadge"></span>
+          <h1 class="product-title" id="productTitle">Loading...</h1>
+          <p class="product-price" id="mainPrice"></p>
+          <p class="product-description" id="productDescription">Loading...</p>
+          
+          <div class="product-options">
+            <h2 class="product-section-title">Select Size</h2>
+            <div class="select-wrapper">
+              <select id="sizeSelector" class="form-select">
+                <!-- Options will be dynamically loaded here -->
+              </select>
+            </div>
+            <p class="size-guide">All dimensions are approximate. Handcrafted items may vary slightly.</p>
+          </div>
+          
+          <div>
+            <h2 class="product-section-title">Purchase</h2>
+            <div style="display: flex; gap: 16px; margin-top: 16px;">
+              <button class="btn btn-cart" onclick="addToCart()">Add to Cart</button>
+              <button class="btn btn-buy" onclick="buyNow()">Buy Now</button>
+            </div>
+            <p style="margin-top: 12px; font-size: 0.875rem; color: var(--color-neutral-600);">
+              Secure Checkout • Worldwide Shipping • Handcrafted Quality
+            </p>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- Full Width Details Section -->
+      <div class="product-full-details">
+        <div class="details-tabs">
+          <button class="tab-btn active" onclick="showTab('description')">Description</button>
+          <button class="tab-btn" onclick="showTab('shipping')">Shipping & Returns</button>
+          <button class="tab-btn" onclick="showTab('care')">Care Instructions</button>
+        </div>
+        
+        <div id="tab-description" class="tab-content active">
+          <h3>Masterpiece of Fez Craftsmanship</h3>
+          <p>This sink is not merely a basin; it is a piece of history. Hand-thrown on a potter's wheel using clay from the Fez region, it is then sun-dried and hand-painted by master artisans (Maâlems) using techniques passed down for centuries. The intricate geometric patterns (Zellige) and arabesques are painted freehand, ensuring no two sinks are exactly alike.</p>
+          <p style="margin-top: 1rem;">The double-firing process—first for the clay body, then for the glaze—ensures durability and a vibrant, lasting finish.</p>
+        </div>
+        
+        <div id="tab-shipping" class="tab-content">
+          <h3>Worldwide Shipping</h3>
+          <p>We ship globally from Morocco via DHL Express or FedEx. Each sink is packed in a custom-engineered wooden crate with high-density foam protection to ensure it arrives in perfect condition.</p>
+          <ul style="margin-top: 1rem; padding-left: 1.5rem; list-style-type: disc;">
+            <li>Processing Time: 3-5 business days</li>
+            <li>Shipping Time: 5-7 business days (USA & Europe)</li>
+            <li>Tracking number provided immediately upon dispatch</li>
+          </ul>
+        </div>
+        
+        <div id="tab-care" class="tab-content">
+          <h3>Maintenance Guide</h3>
+          <p>To preserve the beauty of your hand-painted ceramic sink:</p>
+          <ul style="margin-top: 1rem; padding-left: 1.5rem; list-style-type: disc;">
+            <li>Clean with mild soap and warm water using a soft cloth or sponge.</li>
+            <li>Avoid abrasive cleaners, steel wool, or harsh chemicals (bleach, ammonia).</li>
+            <li>While the glaze is durable, avoid dropping heavy metal objects directly onto the surface.</li>
+            <li>For brass or gold rim models, use a specialized metal polish periodically to maintain shine.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>ATLAS CERAMICS</h3>
+          <p>Transform your home with our exquisite range of handcrafted Moroccan ceramic sinks.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Phone: <a href="tel:+212600000000">+212 600-000000</a></p>
+          <p>Address: Fes, Morocco</p>
+          <p>Website: <a href="http://www.atlasceramics.com" target="_blank">www.atlasceramics.com</a></p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <p><a href="index.html">Home</a></p>
+          <p><a href="shop.html">Shop</a></p>
+          <p><a href="tel:+212600000000">Contact Us</a></p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 ATLAS CERAMICS. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    let currentProduct = null;
+    let currentImageIndex = 0;
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // Get product ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = parseInt(urlParams.get('id'));
+      
+      if (!productId) {
+        window.location.href = 'shop.html';
+        return;
+      }
+      
+      // Find product
+      currentProduct = PRODUCTS.find(p => p.id === productId);
+      
+      if (!currentProduct) {
+        window.location.href = 'shop.html';
+        return;
+      }
+      
+      // Render product details
+      renderProductDetails();
+    });
+    
+    function renderProductDetails() {
+      // Update page title
+      document.title = `${currentProduct.name} - ATLAS CERAMICS`;
+      
+      // Update meta description
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) {
+        metaDescription.setAttribute('content', currentProduct.description);
+      }
+      
+      // Update breadcrumb
+      document.getElementById('breadcrumbCategory').textContent = currentProduct.category;
+      document.getElementById('breadcrumbProduct').textContent = currentProduct.name;
+      
+      // Update category badge
+      const categoryBadge = document.getElementById('productCategoryBadge');
+      categoryBadge.textContent = currentProduct.category;
+      categoryBadge.className = `category-badge ${currentProduct.categorySlug}`;
+      
+      // Update product title and description
+      document.getElementById('productTitle').textContent = currentProduct.name;
+      document.getElementById('productDescription').textContent = currentProduct.description;
+      
+      // Setup Size Selector
+      const sizeSelector = document.getElementById('sizeSelector');
+      sizeSelector.innerHTML = '';
+      
+      currentProduct.sizes.forEach((size, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = `${size.dimension} - $${size.price}`;
+        sizeSelector.appendChild(option);
+      });
+      
+      // Set initial price
+      updatePrice(0);
+      
+      // Add event listener for size change
+      sizeSelector.addEventListener('change', (e) => {
+        updatePrice(e.target.value);
+      });
+      
+      // Render gallery
+      renderGallery();
+    }
+    
+    function updatePrice(sizeIndex) {
+      const selectedSize = currentProduct.sizes[sizeIndex];
+      const priceDisplay = document.getElementById('mainPrice');
+      priceDisplay.textContent = `$${selectedSize.price}`;
+    }
+    
+    function addToCart() {
+      const selector = document.getElementById('sizeSelector');
+      const selectedSize = currentProduct.sizes[selector.value];
+      alert(`Added to cart: ${currentProduct.name} (${selectedSize.dimension}) - $${selectedSize.price}`);
+    }
+    
+    function buyNow() {
+      const selector = document.getElementById('sizeSelector');
+      const selectedSize = currentProduct.sizes[selector.value];
+      alert(`Proceeding to checkout with: ${currentProduct.name} (${selectedSize.dimension}) - $${selectedSize.price}`);
+    }
+    
+    function renderGallery() {
+      const mainImage = document.getElementById('mainImage');
+      const thumbnailsContainer = document.getElementById('galleryThumbnails');
+      
+      // Set main image
+      mainImage.src = currentProduct.images[currentImageIndex];
+      mainImage.alt = currentProduct.name;
+      
+      // Clear and render thumbnails
+      thumbnailsContainer.innerHTML = '';
+      
+      currentProduct.images.forEach((image, index) => {
+        const thumbnail = document.createElement('div');
+        thumbnail.className = `gallery-thumbnail ${index === currentImageIndex ? 'active' : ''}`;
+        thumbnail.onclick = () => selectImage(index);
+        
+        thumbnail.innerHTML = `<img src="${image}" alt="${currentProduct.name} - View ${index + 1}">`;
+        
+        thumbnailsContainer.appendChild(thumbnail);
+      });
+    }
+    
+    function selectImage(index) {
+      currentImageIndex = index;
+      
+      // Update main image
+      const mainImage = document.getElementById('mainImage');
+      mainImage.src = currentProduct.images[index];
+      
+      // Update active thumbnail
+      document.querySelectorAll('.gallery-thumbnail').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === index);
+      });
+    }
+
+    function showTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      
+      // Update button state (simplistic approach, iterating to find the one with onclick matching)
+      // A better way is to pass 'this' or use event listeners, but for simplicity:
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        if (btn.textContent.toLowerCase().includes(tabName) || 
+           (tabName === 'description' && btn.textContent === 'Description') ||
+           (tabName === 'shipping' && btn.textContent.includes('Shipping')) ||
+           (tabName === 'care' && btn.textContent.includes('Care'))) {
+          btn.classList.add('active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
