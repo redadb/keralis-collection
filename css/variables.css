@@ -3,24 +3,24 @@
    ============================================ */
 
 :root {
-  /* Color Palette - Moroccan-inspired */
-  --color-primary: #2c3e87; /* Deep Moroccan Blue */
-  --color-primary-light: #4a5ba8;
-  --color-primary-dark: #1a2550;
+  /* Color Palette - Warm Authenticity (Earth & Fire) */
+  --color-primary: #33302E; /* Warm Charcoal (was Blue) */
+  --color-primary-light: #5A5450;
+  --color-primary-dark: #1A1817;
 
-  --color-accent: #d4af37; /* Warm Gold */
-  --color-accent-light: #e8c466;
-  --color-accent-dark: #b8972e;
+  --color-accent: #C56E45; /* Burnished Terracotta (was Gold) */
+  --color-accent-light: #D98C68;
+  --color-accent-dark: #A0522D;
 
-  --color-neutral-100: #ffffff; /* Pure White */
-  --color-neutral-200: #faf9f6; /* Soft Cream */
-  --color-neutral-300: #f5f5dc; /* Warm Beige */
-  --color-neutral-400: #e8e6dc;
-  --color-neutral-500: #c5c3b8;
-  --color-neutral-600: #8b8680;
-  --color-neutral-700: #5c4033; /* Rich Brown */
-  --color-neutral-800: #3a2920;
-  --color-neutral-900: #1f1612;
+  --color-neutral-100: #F9F5F0; /* Bone/Sand (was White) */
+  --color-neutral-200: #EFEDE8; /* Deep Cream */
+  --color-neutral-300: #E0DBD5; /* Warm Stone */
+  --color-neutral-400: #CDC8C2;
+  --color-neutral-500: #9E9995;
+  --color-neutral-600: #75706C;
+  --color-neutral-700: #5C544F; /* Earth Brown */
+  --color-neutral-800: #3E3935;
+  --color-neutral-900: #292524;
 
   /* Typography */
   --font-heading: "Playfair Display", Georgia, serif;

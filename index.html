@@ -17,14 +17,29 @@
     <link rel="stylesheet" href="css/variables.css?v=2" />
     <link rel="stylesheet" href="css/components.css?v=2" />
     <link rel="stylesheet" href="css/pages.css?v=2" />
+    
+    <!-- Animation Styles -->
+    <style>
+      html.lenis { width: auto; min-height: 100%; }
+      .lenis.lenis-smooth { scroll-behavior: auto; }
+      .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis.lenis-stopped { overflow: hidden; }
+      .lenis.lenis-scrolling iframe { pointer-events: none; }
+      
+      /* Initial states for animation */
+      .hero-title .char { opacity: 0; transform: translateY(100%); display: inline-block; }
+      .hero-subtitle { opacity: 0; transform: translateY(20px); }
+      .hero-cta { opacity: 0; transform: translateY(20px); }
+      /* .nav-header { transform: translateY(-100%); }  <-- Removed to let GSAP handle it */
+    </style>
   </head>
   <body>
     <!-- Navigation Header -->
     <nav class="nav-header">
       <div class="nav-container">
         <a href="index.html" class="nav-logo">
-        KERALIS
-        </a>
+        <img src="images/logo.png" alt="KERALIS">
+      </a>
 
         <button
           class="nav-toggle"
@@ -46,14 +61,18 @@
 
     <!-- Hero Section -->
     <section class="hero">
+      <div class="hero-bg-wrapper">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+      </div>
       <div class="hero-content">
-        <h1 class="hero-title">Timeless Elegance from Keralis</h1>
+        <h1 class="hero-title" id="heroTitle">Timeless Elegance<br>from Keralis</h1>
         <p class="hero-subtitle">
-          Discover the authentic artistry of Moroccan ceramic sinks. Hand-thrown, hand-painted, and fired to perfection by master artisans.
+          Discover the authentic artistry of Moroccan ceramic sinks.<br>Hand-thrown, hand-painted, and fired to perfection.
         </p>
         <div class="hero-cta">
-          <a href="shop.html" class="btn btn-accent">Explore Our Collection</a>
-          <a href="tel:+212600000000" class="btn btn-secondary">Contact & Orders</a>
+          <a href="shop.html" class="btn btn-primary magnetic-btn">Explore Collection</a>
+          <a href="#contact" class="btn btn-secondary magnetic-btn">Contact & Orders</a>
         </div>
       </div>
     </section>
@@ -116,38 +135,67 @@
       </div>
     </section>
 
-    <!-- Craftsmanship Section -->
-  <section class="craftsmanship-section">
-    <div class="container">
-      <div class="section-header">
+    <!-- Craftsmanship Section (Horizontal Scroll) -->
+    <section class="craftsmanship-section" id="craftsmanship">
+      <div class="container">
         <h2 class="section-title">The Art of Zellige</h2>
-        <p class="section-subtitle">A heritage preserved in clay and fire</p>
+        <p class="section-subtitle">
+          A centuries-old tradition, preserved by master artisans.
+        </p>
       </div>
       
-      <div class="process-grid">
-        <div class="process-step">
-          <div class="step-number">01</div>
-          <h3>Clay Harvesting</h3>
-          <p>Extracted from the rich soils of Fez, our clay is soaked and kneaded by foot to achieve perfect plasticity.</p>
-        </div>
-        <div class="process-step">
-          <div class="step-number">02</div>
-          <h3>Hand Throwing</h3>
-          <p>Master potters shape each sink on a traditional kick-wheel, relying on touch and decades of muscle memory.</p>
-        </div>
-        <div class="process-step">
-          <div class="step-number">03</div>
-          <h3>Painting</h3>
-          <p>Using natural mineral pigments, Maâlems paint intricate geometric patterns freehand directly onto the raw glaze.</p>
-        </div>
-        <div class="process-step">
-          <div class="step-number">04</div>
-          <h3>Dual Firing</h3>
-          <p>Fired twice at high temperatures to seal the glaze, ensuring vibrant colors and lasting durability.</p>
+      <div class="horizontal-scroll-wrapper">
+        <div class="horizontal-container">
+          <!-- Step 1 -->
+          <div class="process-card">
+            <div class="process-number">01</div>
+            <div class="process-image">
+              <img src="images/pdf_extracted_10.jpg" alt="Clay Preparation">
+            </div>
+            <div class="process-text">
+              <h3>Clay Preparation</h3>
+              <p>Natural clay from Fez is soaked, kneaded, and shaped by hand into tile blanks.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-card">
+            <div class="process-number">02</div>
+            <div class="process-image">
+              <img src="images/pdf_extracted_10.jpg" alt="Sun Drying">
+            </div>
+            <div class="process-text">
+              <h3>Sun Drying</h3>
+              <p>Tiles are dried naturally under the Moroccan sun to ensure structural integrity.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-card">
+            <div class="process-number">03</div>
+            <div class="process-image">
+              <img src="images/pdf_extracted_10.jpg" alt="First Firing">
+            </div>
+            <div class="process-text">
+              <h3>First Firing</h3>
+              <p>Baked in traditional wood-fired olive pit kilns for durability and texture.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="process-card">
+            <div class="process-number">04</div>
+            <div class="process-image">
+              <img src="images/pdf_extracted_10.jpg" alt="Glazing & Cutting">
+            </div>
+            <div class="process-text">
+              <h3>Glazing & Cutting</h3>
+              <p>Hand-dipped in enamel and chiseled (Menqach) into precise geometric shapes.</p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   <!-- Brand Story Section -->
     <section class="brand-story">
@@ -192,7 +240,14 @@
     <!-- Scripts -->
     <script src="js/products.js"></script>
     <script src="js/navigation.js"></script>
-    <script>
+    
+    <!-- Luxury Animation Stack -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="js/animations.js"></script>
+  </body>  <script>
       // Load Featured Products
       document.addEventListener("DOMContentLoaded", () => {
         const featuredProductsContainer =
