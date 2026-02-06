@@ -189,6 +189,55 @@ body {
   text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
+/* Craftsmanship Section */
+.craftsmanship-section {
+  padding: var(--space-16) 0;
+  background-color: var(--color-neutral-100);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+.process-step {
+  position: relative;
+  padding: var(--space-6);
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base);
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.step-number {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--color-neutral-200);
+  margin-bottom: var(--space-4);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.process-step h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-3);
+}
+
+.process-step p {
+  color: var(--color-neutral-600);
+  line-height: 1.6;
+}
+
 /* Brand Story Section */
 .brand-story {
   padding: var(--space-20) 0;

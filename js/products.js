@@ -253,9 +253,9 @@ const CATEGORIES = [
 
 // Company information
 const COMPANY_INFO = {
-  name: "ATLAS CERAMICS",
-  tagline: "Transform Your Home with our exquisite range of handcrafted furniture",
-  website: "www.atlasceramics.com",
+  name: "FEZ HERITAGE",
+  tagline: "Preserving the Art of Moroccan Ceramics",
+  website: "www.fezheritage.com",
   phone: "+212 600-000000",
   address: "Fes, Morocco"
 };
