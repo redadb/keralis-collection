@@ -253,9 +253,9 @@ const CATEGORIES = [
 
 // Company information
 const COMPANY_INFO = {
-  name: "FEZ HERITAGE",
+  name: "KERALIS",
   tagline: "Preserving the Art of Moroccan Ceramics",
-  website: "www.fezheritage.com",
+  website: "www.keralis.com",
   phone: "+212 600-000000",
   address: "Fes, Morocco"
 };

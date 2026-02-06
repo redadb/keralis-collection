@@ -108,7 +108,6 @@
 }
 
 .btn-secondary {
-  background: transparent;
   color: var(--color-primary);
   border-color: var(--color-primary);
 }
